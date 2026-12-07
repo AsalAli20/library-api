@@ -1,3 +1,4 @@
+
 package com.asal.libraryapi;
 
 import org.springframework.stereotype.Service;
@@ -80,20 +81,33 @@ public class BookService {
         return existingBook;
     }
 
-public boolean deleteBook(int id) {
+    // DELETE
+    public boolean deleteBook(int id) {
 
-    Book book = getBookById(id);
+        Book book = getBookById(id);
 
-    if (book == null) {
-        return false;
+        if (book == null) {
+            return false;
+        }
+
+        books.remove(book);
+
+        return true;
     }
 
-    books.remove(book);
+    // SEARCH BY TITLE
+    public List<Book> searchByTitle(String booktitle) {
 
-    return true;
-}
+        List<Book> results = new ArrayList<>();
 
+        String searchTitle = booktitle.trim().toLowerCase();
 
+        for (Book book : books) {
+            if (book.getTitle().toLowerCase().contains(searchTitle)) {
+                results.add(book);
+            }
+        }
 
-
+        return results;
+    }
 }
