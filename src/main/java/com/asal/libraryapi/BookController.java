@@ -1,3 +1,4 @@
+
 package com.asal.libraryapi;
 
 import org.springframework.web.bind.annotation.*;
@@ -87,22 +88,26 @@ public class BookController {
         }
     }
 
+    // DELETE
+    @DeleteMapping("/books/{id}")
+    public ResponseEntity<Void> deleteBook(@PathVariable int id) {
 
-@DeleteMapping("/books/{id}")
-public ResponseEntity<Void> deleteBook(@PathVariable int id) {
+        if (id <= 0) {
+            return ResponseEntity.badRequest().build();
+        }
 
-    if (id <= 0) {
-        return ResponseEntity.badRequest().build();
+        boolean deleted = bookService.deleteBook(id);
+
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
     }
 
-    boolean deleted = bookService.deleteBook(id);
-
-    if (!deleted) {
-        return ResponseEntity.notFound().build();
+    // SEARCH BY TITLE
+    @GetMapping("/books/search")
+    public List<Book> searchByTitle(@RequestParam String title) {
+        return bookService.searchByTitle(title);
     }
-
-    return ResponseEntity.noContent().build();
-}
-
-
 }
